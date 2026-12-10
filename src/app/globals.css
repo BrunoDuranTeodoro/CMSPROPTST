@@ -1,26 +1,423 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, "Times New Roman", serif;
+  --color-ornament: var(--ornament);
+  --font-heading: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.2, 1);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* Paleta neutra: off-white quente e off-black, nunca branco ou preto puros. */
+:root {
+  --background: #f6f1e7;
+  --foreground: #221d17;
+  --card: #fbf8f1;
+  --card-foreground: #221d17;
+  --popover: #fbf8f1;
+  --popover-foreground: #221d17;
+  --primary: #221d17;
+  --primary-foreground: #f6f1e7;
+  --secondary: #ece5d6;
+  --secondary-foreground: #221d17;
+  --muted: #eee8db;
+  --muted-foreground: #6e6557;
+  --accent: #ebe3d2;
+  --accent-foreground: #221d17;
+  --ornament: #8a3b2c;
+  --destructive: #b4401f;
+  --success: #3f6b4f;
+  --border: rgb(34 29 23 / 0.12);
+  --input: rgb(34 29 23 / 0.18);
+  --ring: rgb(34 29 23 / 0.35);
+  --chart-1: #d4d2cc;
+  --chart-2: #9a9893;
+  --chart-3: #6b6964;
+  --chart-4: #3d3c39;
+  --chart-5: #141414;
+  --radius: 0.75rem;
+  --sidebar: #f0eadd;
+  --sidebar-foreground: #141414;
+  --sidebar-primary: #141414;
+  --sidebar-primary-foreground: #faf9f6;
+  --sidebar-accent: #e6dece;
+  --sidebar-accent-foreground: #141414;
+  --sidebar-border: rgb(20 20 20 / 0.08);
+  --sidebar-ring: rgb(20 20 20 / 0.35);
+}
+
+.dark {
+  --background: #15120e;
+  --foreground: #ece4d3;
+  --card: #1b1712;
+  --card-foreground: #ece4d3;
+  --popover: #1d1914;
+  --popover-foreground: #ece4d3;
+  --primary: #ece4d3;
+  --primary-foreground: #15120e;
+  --secondary: #231e18;
+  --secondary-foreground: #ece4d3;
+  --muted: #1f1a15;
+  --muted-foreground: #a69c8a;
+  --accent: #26201a;
+  --accent-foreground: #ece4d3;
+  --ornament: #d39274;
+  --destructive: #e98a63;
+  --success: #8fbf9e;
+  --border: rgb(236 228 211 / 0.1);
+  --input: rgb(236 228 211 / 0.15);
+  --ring: rgb(236 228 211 / 0.35);
+  --sidebar: #18140f;
+  --sidebar-foreground: #efeeea;
+  --sidebar-primary: #efeeea;
+  --sidebar-primary-foreground: #0e0e0d;
+  --sidebar-accent: #241f19;
+  --sidebar-accent-foreground: #efeeea;
+  --sidebar-border: rgb(255 255 255 / 0.07);
+  --sidebar-ring: rgb(255 255 255 / 0.35);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  html {
+    @apply font-sans;
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-background text-foreground;
+    font-feature-settings: "ss01", "cv11";
+  }
+  ::selection {
+    background: var(--foreground);
+    color: var(--background);
+  }
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
   }
 }
 
-body {
-  background: var(--background);
+/* ---------- Utilitários editoriais ---------- */
+
+/* Rótulo em monoespaçada, caixa alta: categorias, metadados, seções. */
+@utility label {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.4;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+@utility container-x {
+  width: 100%;
+  max-width: 1240px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility headline {
+  font-weight: 600;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
+  text-wrap: balance;
+}
+
+/* Título serifado da área pública. */
+@utility title-serif {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.08;
+  text-wrap: balance;
+  font-optical-sizing: auto;
+}
+
+/* Rótulo em versalete: seções, categorias e metadados da área pública. */
+@utility smallcaps {
+  font-family: var(--font-serif);
+  font-size: 0.75rem;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+@utility container-narrow {
+  width: 100%;
+  max-width: 1080px;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+
+/* Linha com ornamento central, como num livro. */
+.ornament-rule {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  color: var(--ornament);
+  font-family: var(--font-serif);
+}
+.ornament-rule::before,
+.ornament-rule::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--border);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@utility animate-rise {
+  animation: rise 0.7s var(--ease-editorial) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Conteúdo dos artigos (público, preview e editor) ---------- */
+
+.prose-essencia {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: 1.15rem;
+  line-height: 1.75;
+  color: color-mix(in oklab, var(--foreground) 92%, transparent);
+  hyphens: auto;
+  overflow-wrap: break-word;
+}
+
+@media (min-width: 768px) {
+  .prose-essencia {
+    font-size: 1.28rem;
+  }
+}
+
+.prose-essencia > * + * {
+  margin-top: 1.2em;
+}
+
+.prose-essencia h2,
+.prose-essencia h3,
+.prose-essencia h4 {
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.prose-essencia h2 {
+  font-size: 1.5em;
+  margin-top: 2em;
+}
+
+.prose-essencia h3 {
+  font-size: 1.2em;
+  font-style: italic;
+  margin-top: 1.9em;
+}
+
+.prose-essencia h2 + *,
+.prose-essencia h3 + * {
+  margin-top: 0.75em;
+}
+
+.prose-essencia strong {
+  color: var(--foreground);
+  font-weight: 600;
+  font-variation-settings: normal;
+}
+
+.prose-essencia a {
+  color: var(--foreground);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in oklab, var(--foreground) 35%, transparent);
+  transition: text-decoration-color 0.2s;
+}
+
+.prose-essencia a:hover {
+  text-decoration-color: var(--foreground);
+}
+
+.prose-essencia ul,
+.prose-essencia ol {
+  padding-left: 1.35em;
+}
+
+.prose-essencia ul {
+  list-style: none;
+}
+
+.prose-essencia ul > li {
+  position: relative;
+}
+
+.prose-essencia ul > li::before {
+  content: "–";
+  position: absolute;
+  left: -1.1em;
+  color: var(--ornament);
+}
+
+.prose-essencia ol {
+  list-style: decimal;
+}
+
+.prose-essencia ol > li::marker {
+  font-style: italic;
+  color: var(--ornament);
+}
+
+.prose-essencia li + li {
+  margin-top: 0.55em;
+}
+
+.prose-essencia li > p {
+  margin: 0;
+}
+
+.prose-essencia blockquote {
+  margin-block: 2.2em;
+  padding: 0.2em 0 0.2em 1.4em;
+  border-left: 2px solid var(--ornament);
+  color: var(--foreground);
+  font-size: 1.22em;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+.prose-essencia code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 0.15em 0.4em;
+  border-radius: 0.35rem;
+  background: var(--muted);
+}
+
+.prose-essencia pre {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--muted);
+  overflow-x: auto;
+}
+
+.prose-essencia pre code {
+  padding: 0;
+  background: transparent;
+}
+
+.prose-essencia img {
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  margin-block: 2.2em;
+}
+
+.prose-essencia hr {
+  border: 0;
+  margin-block: 2.6em;
+  text-align: center;
+  overflow: visible;
+}
+
+.prose-essencia hr::after {
+  content: "⁂";
+  color: var(--ornament);
+  font-size: 1.1em;
+}
+
+/* Letra capitular no primeiro parágrafo dos artigos publicados. */
+.dropcap > p:first-of-type::first-letter {
+  float: left;
+  margin: 0.08em 0.12em 0 0;
+  font-size: 3.6em;
+  line-height: 0.82;
+  font-weight: 500;
+  color: var(--ornament);
+}
+
+/* Editor (Tiptap) */
+.tiptap {
+  outline: none;
+  min-height: 420px;
+}
+
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  color: var(--muted-foreground);
+  pointer-events: none;
+}
+
+.tiptap img.ProseMirror-selectednode {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
 }
